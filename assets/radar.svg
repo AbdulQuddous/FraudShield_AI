@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 194" fill="none">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#0bf6c6" stop-opacity=".20"/><stop offset=".65" stop-color="#06898d" stop-opacity=".08"/><stop offset="1" stop-color="#0087ae" stop-opacity="0"/></radialGradient>
+ <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#187679"/><stop offset="1" stop-color="#063448"/></linearGradient>
+ <linearGradient id="beam" x1="0" y1="1" x2="1" y2=".5"><stop stop-color="#1af2c4" stop-opacity="0"/><stop offset="1" stop-color="#1af2c4" stop-opacity=".27"/></linearGradient>
+ <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#b9fff0"/><stop offset=".5" stop-color="#19e8c3"/><stop offset="1" stop-color="#05a9a5"/></linearGradient>
+ <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+ <pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#42899d" opacity=".15"/><circle r="1" fill="#6395a7" opacity=".3"/></pattern>
+ <radialGradient id="fade"><stop offset=".4" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="m"><ellipse cx="200" cy="97" rx="210" ry="120" fill="url(#fade)"/></mask>
+ <g id="dot"><circle r="7" fill="#24eec0" opacity=".6" filter="url(#blur)"/><circle r="2.8" fill="#4effd1"/><circle r="6" stroke="#36e6c3" opacity=".35"/></g>
+</defs>
+<rect width="400" height="194" fill="url(#mesh)" mask="url(#m)"/>
+<ellipse cx="200" cy="97" rx="165" ry="110" fill="url(#halo)"/>
+<g transform="translate(200 97)">
+ <g stroke="#28baa9"><circle r="88" opacity=".24"/><circle r="82" stroke-dasharray="1 5.44" stroke-width="3" opacity=".4"/><circle r="67" opacity=".4"/><circle r="46" opacity=".4"/><circle r="55" stroke-dasharray="2 6" opacity=".35"/>
+ <path d="M-115 0h230M0-96V96M-62-62 62 62M-62 62 62-62" stroke-dasharray="2 4" opacity=".35"/>
+ <path d="M-88 0a88 88 0 0 1 33-69M55 69a88 88 0 0 0 33-69" stroke-width="1.7" opacity=".65"/>
+ <path d="M-94 0h13M81 0h13M0-94v13M0 81v13" stroke-width="1.5"/></g>
+ <path d="M0 0 12-87A88 88 0 0 1 76-44Z" fill="url(#beam)"/><path d="M0 0 76-44" stroke="#37fbce" opacity=".75"/>
+ <use href="#dot" x="58" y="-33"/><use href="#dot" x="-42" y="39"/><use href="#dot" x="-64" y="-35"/><circle cx="39" cy="56" r="2" fill="#21a9ba"/>
+ <path id="shield" d="M0-34C10-27 19-24 29-22V-3C29 16 17 28 0 36-17 28-29 16-29-3V-22C-19-24-10-27 0-34Z" stroke="#1df0ca" stroke-width="5" filter="url(#blur)" opacity=".5"/>
+ <use href="#shield" fill="url(#face)" stroke="url(#rim)" stroke-width="2.5" style="filter:none;opacity:1"/>
+ <path d="M0-34C10-27 19-24 29-22V-3C29 16 17 28 0 36-17 28-29 16-29-3V-22C-19-24-10-27 0-34Z" stroke="url(#rim)" stroke-width="2.4" fill="url(#face)"/>
+ <path d="M0-27V29C13 22 23 12 23-3V-17Q11-20 0-27" fill="#0c3f50" opacity=".8"/><path d="M-13-1 -4 8 14-10" stroke="#66ffe0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>
