@@ -188,7 +188,7 @@ def scanner():
             action, type="primary", icon=":material/radar:", width="stretch", key="run"
         )
         html(
-            f'<div class="footnote">{icon("verified_user")} Processed locally on this device</div>'
+            f'<div class="footnote">{icon("verified_user")} Processed on the app server · Use fictional examples only</div>'
         )
     if submitted:
         if image:
@@ -209,7 +209,7 @@ def scanner():
 
         try:
             with st.spinner(
-                "Scanning locally. The first scan can take a minute.", show_time=True
+                "Analyzing content. The first scan can take a minute.", show_time=True
             ):
                 result = scan(channel, content, state.lang, update)
         except (InputError, WorkflowError) as exc:

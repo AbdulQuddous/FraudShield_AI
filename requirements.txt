@@ -11,6 +11,3 @@ streamlit==1.68.0
 
 # Automated tests
 pytest==9.2.0
-tesseract-ocr
-tesseract-ocr-eng
-tesseract-ocr-urd

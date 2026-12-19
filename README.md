@@ -74,6 +74,10 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 The client checks **/api/tags** before posting to **/api/chat**. The sidebar caches availability for 20 seconds. Its refresh button rechecks immediately. **Model available** means the local server lists the configured model. Only a validated generation earns the **Local AI + rules** label on a report. A generation timeout goes straight to fallback to avoid queuing duplicate jobs.
 
+## Streamlit Community Cloud
+
+Use Python 3.12 and select **app.py** as the entry point. Keep **packages.txt** at the repository root for Tesseract and its Debian language packs. Only Python dependencies belong in **requirements.txt**. The hosted process cannot reach Ollama on your laptop. Expect rule-based fallback on Community Cloud and use fictional data because uploads are processed on the server.
+
 ## What to screen
 
 | Page | Fictional example | Useful checks |
@@ -167,6 +171,7 @@ FraudShield_AI/
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
+├── packages.txt                    Debian OCR dependencies for Community Cloud
 └── README.md
 ~~~
 
@@ -215,7 +220,7 @@ The live test requires a validated model response. A rule-only fallback cannot p
 
 ## Security and limitations
 
-- Streamlit binds to loopback. Keep it local. There is no multi-user authentication or production deployment configuration.
+- For a local-only session, append **--server.address 127.0.0.1** to the launch command. The app does not implement user authentication. Use fictional examples on any shared deployment.
 - Website checks parse strings only. No DNS resolution, browsing, reputation lookup or redirect following takes place. A scheme-less address is parsed as HTTPS for structure only. Sender identity, ownership and TLS cannot be verified.
 - Parsed URL paths are reduced to selected terms. Credentials, queries and fragments are omitted from parsed URL representations. Masking is best effort. Names, unusual identifiers and OCR mistakes can escape it.
 - Use a trusted local Ollama installation. The client rejects non-loopback endpoints, disables environment proxies and redirects, and rejects known remote model tags. LangGraph tracing is disabled during scans. The app cannot control operating system caches, browser extensions or logs maintained by external software.
