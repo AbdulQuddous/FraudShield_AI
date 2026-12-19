@@ -1,5 +1,8 @@
 """Run with python -m streamlit run app.py from the project directory."""
 
+import os
+import sys
+
 import streamlit as st
 from dotenv import load_dotenv
 
@@ -21,6 +24,8 @@ from utils.validation import MAX_TEXT, MAX_URL, InputError
 from workflows.fraud_workflow import STEPS, WorkflowError, scan
 
 load_dotenv(ASSETS.parent / ".env")
+if sys.platform == "linux":
+    os.environ.setdefault("FRAUDSHIELD_ENGINE", "embedded")
 st.set_page_config(
     page_title="FraudShield AI", page_icon=str(ASSETS / "logo.svg"), layout="wide"
 )

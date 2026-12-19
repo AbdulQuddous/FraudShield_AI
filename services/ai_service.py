@@ -33,6 +33,10 @@ def setting(name: str, default: int, lower: int, upper: int) -> int:
         return default
 
 
+def use_embedded():
+    return os.getenv("FRAUDSHIELD_ENGINE", "ollama").strip().lower() == "embedded"
+
+
 class Ollama:
     def __init__(self):
         self.url = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")

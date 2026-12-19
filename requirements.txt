@@ -8,6 +8,9 @@ pydantic==2.14.4
 python-dotenv==1.2.4
 requests==2.34.2
 streamlit==1.68.0
+numpy>=1.26,<3
+onnxruntime==1.23.2
+tokenizers==0.21.4
 
 # Automated tests
 pytest==9.2.0

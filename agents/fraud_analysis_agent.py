@@ -1,4 +1,5 @@
-from services.ai_service import Ollama, Unavailable
+from services.ai_service import Ollama, Unavailable, use_embedded
+from services.embedded import Embedded
 from utils.models import ScanState
 
 
@@ -9,7 +10,7 @@ def bypass(state: ScanState):
 
 
 def analyze(state: ScanState):
-    ai = Ollama()
+    ai = Embedded() if use_embedded() else Ollama()
     try:
         return {
             "analysis": ai.analyze(state["channel"], state["text"]),

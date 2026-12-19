@@ -12,6 +12,7 @@ def test_scan_history_and_clear(monkeypatch):
         raise Unavailable("Model missing in test.")
 
     monkeypatch.setattr(Ollama, "check", missing)
+    monkeypatch.setenv("FRAUDSHIELD_ENGINE", "ollama")
     monkeypatch.setenv("OLLAMA_MODEL", "demo:missing")
     app = AppTest.from_file(
         str(Path(__file__).parents[1] / "app.py"), default_timeout=40

@@ -8,7 +8,8 @@ from pathlib import Path
 
 import streamlit as st
 
-from services.ai_service import Ollama, Unavailable
+from services.ai_service import Ollama, Unavailable, use_embedded
+from services.embedded import load_model
 from utils.models import Report
 from utils.report_generator import download
 from workflows.fraud_workflow import STEPS
@@ -70,6 +71,17 @@ def sidebar():
                 on_click=navigate,
                 args=(name,),
             )
+        if use_embedded():
+            with st.container(key="engine"):
+                html('<div class="eyebrow">Analysis engine</div>')
+                st.text("FLAN-T5 small · CPU")
+                st.caption(
+                    "Model loaded"
+                    if load_model.cache_info().currsize
+                    else "Loads on first scan · about 97 MB"
+                )
+            html(f'<div class="local">{icon("lock")} Session-only history</div>')
+            return
         ai = Ollama()
         error = connection(ai.model, ai.url)
         with st.container(key="engine"):
@@ -156,7 +168,11 @@ def score_guide():
 
 def show_report(report: Report):
     color = COLORS[report.level]
-    label = "Local AI + rules" if report.model else "Rule-based fallback"
+    label = (
+        ("FLAN-T5 + rules" if report.model.startswith("FLAN-T5") else "Ollama + rules")
+        if report.model
+        else "Rule-based fallback"
+    )
     html(f"""<section class="risk" style="--level:{color};--arc:{report.score * 3.6}deg">
     <div class="gauge"><div>{report.score}<small>/100</small></div></div>
     <div><div class="risklabel">{report.level} risk &nbsp; · &nbsp; {report.channel} &nbsp; · &nbsp; {label}</div>

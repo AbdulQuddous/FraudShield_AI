@@ -76,7 +76,15 @@ The client checks **/api/tags** before posting to **/api/chat**. The sidebar cac
 
 ## Streamlit Community Cloud
 
-Use Python 3.12 and select **app.py** as the entry point. Keep **packages.txt** at the repository root for Tesseract and its Debian language packs. Only Python dependencies belong in **requirements.txt**. The hosted process cannot reach Ollama on your laptop. Expect rule-based fallback on Community Cloud and use fictional data because uploads are processed on the server.
+Use Python 3.12 and select **app.py** as the entry point. Keep **packages.txt** at the repository root for Tesseract and its Debian language packs. Linux Streamlit launches default to **embedded**. Windows and macOS default to **ollama**. Override with the environment variable **FRAUDSHIELD_ENGINE**. To explicitly select embedded inference in Community Cloud, add the following line in App settings → Secrets.
+
+~~~toml
+FRAUDSHIELD_ENGINE = "embedded"
+~~~
+
+The first eligible scan downloads about 97 MB of [quantized FLAN-T5 small](https://huggingface.co/Xenova/flan-t5-small) weights and tokenizer files from Hugging Face. The server verifies the file digests, caches the model and runs ONNX inference on its CPU. No key is required. Scan text is never sent to the model download service. Use fictional data because the Streamlit server receives uploads. A cold start may take several minutes. If downloading fails or memory is insufficient, the report explicitly shows fallback. Retry after checking the app logs and outbound connectivity.
+
+Embedded mode asks constrained yes/no questions about short evidence windows, including a check for indirect payment demands. It has narrower English-language coverage than the Ollama chat path and can miss context outside these windows. Both paths validate findings with Pydantic. A **FLAN-T5 + rules** report confirms successful embedded inference. The availability and JSON chat details elsewhere in this guide apply to Ollama mode only.
 
 ## What to screen
 
@@ -147,6 +155,7 @@ FraudShield_AI/
 ├── services/
 │   ├── __init__.py
 │   ├── ai_service.py
+│   ├── embedded.py
 │   └── ocr_service.py
 ├── workflows/
 │   ├── __init__.py
